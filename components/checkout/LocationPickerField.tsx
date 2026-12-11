@@ -280,7 +280,7 @@ export function LocationPickerField({ label, value, onChange, required, error }:
                         </Text>
                       </View>
                       <Text style={{ fontFamily: fonts.regular, fontSize: 13, color: colors.textMuted }}>
-                        {index === 0 && city.distanceKm < 5
+                        {index === 0 && city.distanceKm < 10
                           ? t('checkout.location.youAreHere')
                           : t('checkout.location.km', { count: city.distanceKm })}
                       </Text>

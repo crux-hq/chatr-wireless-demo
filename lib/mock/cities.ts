@@ -1,3 +1,4 @@
+import { CANADIAN_CITY_ROWS } from '@/lib/data/canadian-cities';
 import { CANADIAN_PROVINCES, type ProvinceCode } from '@/lib/mock/provinces';
 
 export type CanadianCity = {
@@ -7,68 +8,32 @@ export type CanadianCity = {
   lng: number;
 };
 
-/** Demo city list: the larger cities in each province, with rough coordinates. */
-export const CANADIAN_CITIES: CanadianCity[] = [
-  { name: 'Calgary', province: 'AB', lat: 51.045, lng: -114.057 },
-  { name: 'Edmonton', province: 'AB', lat: 53.546, lng: -113.494 },
-  { name: 'Red Deer', province: 'AB', lat: 52.269, lng: -113.811 },
-  { name: 'Lethbridge', province: 'AB', lat: 49.694, lng: -112.833 },
-  { name: 'St. Albert', province: 'AB', lat: 53.633, lng: -113.626 },
-  { name: 'Vancouver', province: 'BC', lat: 49.283, lng: -123.121 },
-  { name: 'Surrey', province: 'BC', lat: 49.191, lng: -122.849 },
-  { name: 'Burnaby', province: 'BC', lat: 49.249, lng: -122.98 },
-  { name: 'Richmond', province: 'BC', lat: 49.166, lng: -123.134 },
-  { name: 'Victoria', province: 'BC', lat: 48.428, lng: -123.366 },
-  { name: 'Kelowna', province: 'BC', lat: 49.888, lng: -119.496 },
-  { name: 'Winnipeg', province: 'MB', lat: 49.895, lng: -97.138 },
-  { name: 'Brandon', province: 'MB', lat: 49.848, lng: -99.95 },
-  { name: 'Steinbach', province: 'MB', lat: 49.526, lng: -96.684 },
-  { name: 'Thompson', province: 'MB', lat: 55.743, lng: -97.855 },
-  { name: 'Moncton', province: 'NB', lat: 46.088, lng: -64.778 },
-  { name: 'Saint John', province: 'NB', lat: 45.273, lng: -66.063 },
-  { name: 'Fredericton', province: 'NB', lat: 45.964, lng: -66.643 },
-  { name: 'Dieppe', province: 'NB', lat: 46.098, lng: -64.722 },
-  { name: "St. John's", province: 'NL', lat: 47.561, lng: -52.712 },
-  { name: 'Mount Pearl', province: 'NL', lat: 47.519, lng: -52.806 },
-  { name: 'Corner Brook', province: 'NL', lat: 48.951, lng: -57.952 },
-  { name: 'Gander', province: 'NL', lat: 48.954, lng: -54.61 },
-  { name: 'Halifax', province: 'NS', lat: 44.649, lng: -63.575 },
-  { name: 'Dartmouth', province: 'NS', lat: 44.671, lng: -63.577 },
-  { name: 'Sydney', province: 'NS', lat: 46.136, lng: -60.194 },
-  { name: 'Truro', province: 'NS', lat: 45.365, lng: -63.286 },
-  { name: 'Toronto', province: 'ON', lat: 43.653, lng: -79.383 },
-  { name: 'Ottawa', province: 'ON', lat: 45.421, lng: -75.697 },
-  { name: 'Mississauga', province: 'ON', lat: 43.589, lng: -79.644 },
-  { name: 'Brampton', province: 'ON', lat: 43.731, lng: -79.762 },
-  { name: 'Hamilton', province: 'ON', lat: 43.255, lng: -79.871 },
-  { name: 'London', province: 'ON', lat: 42.984, lng: -81.245 },
-  { name: 'Markham', province: 'ON', lat: 43.856, lng: -79.337 },
-  { name: 'Vaughan', province: 'ON', lat: 43.837, lng: -79.508 },
-  { name: 'Kitchener', province: 'ON', lat: 43.451, lng: -80.493 },
-  { name: 'Windsor', province: 'ON', lat: 42.315, lng: -83.036 },
-  { name: 'Charlottetown', province: 'PE', lat: 46.238, lng: -63.131 },
-  { name: 'Summerside', province: 'PE', lat: 46.395, lng: -63.79 },
-  { name: 'Stratford', province: 'PE', lat: 46.217, lng: -63.089 },
-  { name: 'Montréal', province: 'QC', lat: 45.502, lng: -73.567 },
-  { name: 'Québec City', province: 'QC', lat: 46.813, lng: -71.208 },
-  { name: 'Laval', province: 'QC', lat: 45.607, lng: -73.712 },
-  { name: 'Gatineau', province: 'QC', lat: 45.477, lng: -75.701 },
-  { name: 'Longueuil', province: 'QC', lat: 45.531, lng: -73.518 },
-  { name: 'Sherbrooke', province: 'QC', lat: 45.404, lng: -71.893 },
-  { name: 'Saskatoon', province: 'SK', lat: 52.133, lng: -106.67 },
-  { name: 'Regina', province: 'SK', lat: 50.445, lng: -104.619 },
-  { name: 'Prince Albert', province: 'SK', lat: 53.203, lng: -105.753 },
-  { name: 'Moose Jaw', province: 'SK', lat: 50.393, lng: -105.551 },
-  { name: 'Yellowknife', province: 'NT', lat: 62.454, lng: -114.372 },
-  { name: 'Hay River', province: 'NT', lat: 60.816, lng: -115.799 },
-  { name: 'Inuvik', province: 'NT', lat: 68.36, lng: -133.723 },
-  { name: 'Iqaluit', province: 'NU', lat: 63.749, lng: -68.522 },
-  { name: 'Rankin Inlet', province: 'NU', lat: 62.809, lng: -92.085 },
-  { name: 'Arviat', province: 'NU', lat: 61.108, lng: -94.059 },
-  { name: 'Whitehorse', province: 'YT', lat: 60.721, lng: -135.057 },
-  { name: 'Dawson City', province: 'YT', lat: 64.06, lng: -139.433 },
-  { name: 'Watson Lake', province: 'YT', lat: 60.063, lng: -128.71 },
+/** Every Canadian city and town in the generated dataset (about 1,000 places). */
+export const CANADIAN_CITIES: CanadianCity[] = CANADIAN_CITY_ROWS.map(([name, province, lat, lng]) => ({
+  name,
+  province: province as ProvinceCode,
+  lat,
+  lng,
+}));
+
+/**
+ * The dataset has no population figures, so the biggest cities get a nudge
+ * when search results tie (typing "Van" should show Vancouver first).
+ */
+const MAJOR_CITIES = [
+  'Toronto|ON', 'Montréal|QC', 'Calgary|AB', 'Ottawa|ON', 'Edmonton|AB', 'Winnipeg|MB', 'Mississauga|ON',
+  'Vancouver|BC', 'Brampton|ON', 'Hamilton|ON', 'Surrey|BC', 'Québec|QC', 'Halifax|NS', 'Laval|QC', 'London|ON',
+  'Markham|ON', 'Vaughan|ON', 'Gatineau|QC', 'Saskatoon|SK', 'Kitchener|ON', 'Longueuil|QC', 'Burnaby|BC',
+  'Windsor|ON', 'Regina|SK', 'Oakville|ON', 'Richmond|BC', 'Richmond Hill|ON', 'Burlington|ON', 'Oshawa|ON',
+  'Sherbrooke|QC', 'Greater Sudbury|ON', 'Abbotsford|BC', 'Lévis|QC', 'Coquitlam|BC', 'Barrie|ON', 'Saguenay|QC',
+  'Kelowna|BC', 'Guelph|ON', 'Trois-Rivières|QC', 'Whitby|ON', 'Cambridge|ON', 'St. Catharines|ON', 'Milton|ON',
+  'Kingston|ON', 'Ajax|ON', 'Waterloo|ON', 'Terrebonne|QC', "St. John's|NL", 'Thunder Bay|ON', 'Brantford|ON',
+  'Red Deer|AB', 'Nanaimo|BC', 'Lethbridge|AB', 'Kamloops|BC', 'Saint-Jean-sur-Richelieu|QC', 'Niagara Falls|ON',
+  'Victoria|BC', 'Fredericton|NB', 'Moncton|NB', 'Saint John|NB', 'Charlottetown|PE', 'Whitehorse|YT',
+  'Yellowknife|NT', 'Iqaluit|NU',
 ];
+const MAJOR_RANK = new Map(MAJOR_CITIES.map((key, index) => [key, index]));
+const majorRank = (city: CanadianCity) => MAJOR_RANK.get(`${city.name}|${city.province}`) ?? MAJOR_CITIES.length;
 
 /** Demo stand-in for the device location (downtown Toronto). */
 export const DEMO_USER_LOCATION = { lat: 43.6487, lng: -79.3854 };
@@ -100,8 +65,11 @@ export function getNearestCities(
     .slice(0, limit);
 }
 
+/** A province's cities, biggest first, then A to Z. */
 export function getCitiesInProvince(code: ProvinceCode): CanadianCity[] {
-  return CANADIAN_CITIES.filter((city) => city.province === code);
+  return CANADIAN_CITIES.filter((city) => city.province === code).sort(
+    (a, b) => majorRank(a) - majorRank(b) || a.name.localeCompare(b.name, 'fr'),
+  );
 }
 
 export function findCity(name: string, province: string): CanadianCity | undefined {
@@ -109,14 +77,17 @@ export function findCity(name: string, province: string): CanadianCity | undefin
   return CANADIAN_CITIES.find((city) => city.province === province && normalizeSearch(city.name) === key);
 }
 
-/** 0 = starts with the query, 1 = a later word starts with it, 2 = contains it, -1 = no match. */
+/**
+ * 0 = the name starts with the query, 1 = a later word does ("John" finds
+ * "Saint John", "Laurent" finds "Saint-Laurent"), -1 = no match. Matches in
+ * the middle of a word are left out: with 1,000+ places they are mostly noise.
+ */
 export function matchRank(text: string, query: string): number {
   const haystack = normalizeSearch(text);
   const needle = normalizeSearch(query);
   if (!needle) return 0;
   if (haystack.startsWith(needle)) return 0;
-  if (haystack.includes(` ${needle}`)) return 1;
-  return haystack.includes(needle) ? 2 : -1;
+  return haystack.includes(` ${needle}`) || haystack.includes(`-${needle}`) ? 1 : -1;
 }
 
 export function searchProvinces(query: string, locale: 'en' | 'fr') {
@@ -137,7 +108,7 @@ export function searchCities(query: string, province?: ProvinceCode | null, limi
   return pool
     .map((city) => ({ city, rank: matchRank(city.name, query) }))
     .filter((entry) => entry.rank >= 0)
-    .sort((a, b) => a.rank - b.rank)
+    .sort((a, b) => a.rank - b.rank || majorRank(a.city) - majorRank(b.city))
     .slice(0, limit)
     .map((entry) => entry.city);
 }
