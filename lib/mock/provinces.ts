@@ -8,7 +8,10 @@ export type ProvinceCode =
   | 'ON'
   | 'PE'
   | 'QC'
-  | 'SK';
+  | 'SK'
+  | 'NT'
+  | 'NU'
+  | 'YT';
 
 export type CanadianProvince = {
   code: ProvinceCode;
@@ -27,6 +30,9 @@ export const CANADIAN_PROVINCES: CanadianProvince[] = [
   { code: 'PE', nameEn: 'Prince Edward Island', nameFr: 'Île-du-Prince-Édouard' },
   { code: 'QC', nameEn: 'Quebec', nameFr: 'Québec' },
   { code: 'SK', nameEn: 'Saskatchewan', nameFr: 'Saskatchewan' },
+  { code: 'NT', nameEn: 'Northwest Territories', nameFr: 'Territoires du Nord-Ouest' },
+  { code: 'NU', nameEn: 'Nunavut', nameFr: 'Nunavut' },
+  { code: 'YT', nameEn: 'Yukon', nameFr: 'Yukon' },
 ];
 
 export const DEFAULT_PROVINCE_CODE: ProvinceCode = 'ON';

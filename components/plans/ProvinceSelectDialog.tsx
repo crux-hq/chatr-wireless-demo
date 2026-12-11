@@ -14,8 +14,9 @@ type ProvinceSelectDialogProps = {
   onConfirm: (code: ProvinceCode) => void;
 };
 
-const LEFT_COLUMN = CANADIAN_PROVINCES.slice(0, 5);
-const RIGHT_COLUMN = CANADIAN_PROVINCES.slice(5);
+const SPLIT = Math.ceil(CANADIAN_PROVINCES.length / 2);
+const LEFT_COLUMN = CANADIAN_PROVINCES.slice(0, SPLIT);
+const RIGHT_COLUMN = CANADIAN_PROVINCES.slice(SPLIT);
 
 export function ProvinceSelectDialog({ visible, selected, onClose, onConfirm }: ProvinceSelectDialogProps) {
   const { t, i18n } = useTranslation();
