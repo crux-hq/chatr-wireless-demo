@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Header, PageTitle, PageScrollView } from '@/components/layout/Header';
 import { Input } from '@/components/ui/Input';
-import { ProvinceSelectField } from '@/components/plans/ProvinceSelectField';
+import { LocationPickerField } from '@/components/checkout/LocationPickerField';
 import { CheckoutProgress } from './_components/CheckoutProgress';
 import { CheckoutOrderSummary } from './_components/CheckoutOrderSummary';
 import { CheckoutNav } from './_components/CheckoutNav';
@@ -27,7 +27,7 @@ const FIELD_LABEL_KEYS: Record<keyof CheckoutCustomerDetails, string> = {
   lastName: 'auth.lastName',
   email: 'auth.email',
   address: 'profile.address',
-  city: 'profile.city',
+  city: 'checkout.location.label',
   province: 'profile.province',
   postalCode: 'profile.postalCode',
 };
@@ -161,19 +161,12 @@ export default function CheckoutDetailsScreen() {
           onChangeText={(value) => updateField('address', value)}
           error={getFieldError('address')}
         />
-        <Input
-          label={t('profile.city')}
+        <LocationPickerField
+          label={t('checkout.location.label')}
           required
-          value={details.city}
-          onChangeText={(value) => updateField('city', value)}
-          error={getFieldError('city')}
-        />
-        <ProvinceSelectField
-          label={t('profile.province')}
-          required
-          value={details.province}
-          onChange={(code) => updateField('province', code)}
-          error={getFieldError('province')}
+          value={{ city: details.city, province: details.province }}
+          onChange={({ city, province }) => setDetails((current) => ({ ...current, city, province }))}
+          error={getFieldError('city') ?? getFieldError('province')}
         />
         <Input
           label={t('profile.postalCode')}
