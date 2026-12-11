@@ -59,6 +59,15 @@ export const CANADIAN_CITIES: CanadianCity[] = [
   { name: 'Regina', province: 'SK', lat: 50.445, lng: -104.619 },
   { name: 'Prince Albert', province: 'SK', lat: 53.203, lng: -105.753 },
   { name: 'Moose Jaw', province: 'SK', lat: 50.393, lng: -105.551 },
+  { name: 'Yellowknife', province: 'NT', lat: 62.454, lng: -114.372 },
+  { name: 'Hay River', province: 'NT', lat: 60.816, lng: -115.799 },
+  { name: 'Inuvik', province: 'NT', lat: 68.36, lng: -133.723 },
+  { name: 'Iqaluit', province: 'NU', lat: 63.749, lng: -68.522 },
+  { name: 'Rankin Inlet', province: 'NU', lat: 62.809, lng: -92.085 },
+  { name: 'Arviat', province: 'NU', lat: 61.108, lng: -94.059 },
+  { name: 'Whitehorse', province: 'YT', lat: 60.721, lng: -135.057 },
+  { name: 'Dawson City', province: 'YT', lat: 64.06, lng: -139.433 },
+  { name: 'Watson Lake', province: 'YT', lat: 60.063, lng: -128.71 },
 ];
 
 /** Demo stand-in for the device location (downtown Toronto). */
